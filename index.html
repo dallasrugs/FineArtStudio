@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fine Art Underfoot Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .heading { font-family: 'Playfair Display', serif; }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                              url('https://images.pexels.com/photos/30002565/pexels-photo-30002565.jpeg');
+            background-size: cover;
+            background-position: center;
+        }
+        .search-input:focus { box-shadow: 0 0 0 4px rgba(140, 90, 43, 0.3); }
+        .accordion-header { transition: all 0.3s ease; }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        .accordion-content.open { max-height: 3000px; }
+        .rug-item { transition: all 0.2s; }
+        .rug-item:hover { background-color: #f8f1e9; }
+    </style>
+</head>
+<body class="bg-[#f8f1e9] text-gray-800">
+
+    <!-- Navbar -->
+    <nav class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-8 py-6 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-[#8c5a2b] rounded-full flex items-center justify-center text-white text-xl font-bold">FA</div>
+                <h1 class="heading text-3xl font-bold tracking-tight text-[#8c5a2b]">Fine Art Underfoot</h1>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero-bg h-screen flex items-center relative">
+        <div class="max-w-3xl mx-auto text-center px-6 text-white">
+            <h2 class="heading text-7xl md:text-8xl font-bold mb-6 tracking-tighter">Fine Art Underfoot Studio</h2>
+            <p class="text-2xl md:text-3xl mb-12 text-white/90">Timeless rugs. Handcrafted excellence.</p>
+            <div class="max-w-2xl mx-auto">
+                <div class="relative">
+                    <input id="skuInput" type="text" class="search-input w-full py-7 px-10 text-2xl bg-white/10 border border-white/60 backdrop-blur-xl rounded-3xl text-white placeholder:text-white/70 focus:outline-none focus:border-white" placeholder="Search SKU...">
+                    <button onclick="searchSKU()" class="absolute right-3 top-1/2 -translate-y-1/2 bg-white text-[#8c5a2b] hover:bg-amber-100 px-10 py-5 rounded-3xl font-semibold text-lg">Search</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Modified SKUs -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-8">
+            <h2 class="heading text-5xl font-bold text-center mb-4 text-[#8c5a2b]">Modified SKUs</h2>
+            <p class="text-center text-gray-600 mb-12">Click manufacturer to expand</p>
+
+            <div class="space-y-6">
+                <div class="border border-gray-200 rounded-3xl overflow-hidden">
+                    <button onclick="toggleAccordion(this)" class="accordion-header w-full px-8 py-6 flex justify-between items-center bg-white hover:bg-gray-50 text-left">
+                        <h3 class="text-2xl font-semibold">Ahmer Rugs</h3>
+                        <span class="text-3xl transition-transform duration-300">›</span>
+                    </button>
+                    <div class="accordion-content px-8 pb-8" id="ahmer-modified"></div>
+                </div>
+
+                <div class="border border-gray-200 rounded-3xl overflow-hidden">
+                    <button onclick="toggleAccordion(this)" class="accordion-header w-full px-8 py-6 flex justify-between items-center bg-white hover:bg-gray-50 text-left">
+                        <h3 class="text-2xl font-semibold">Jaipur Oriental Rugs</h3>
+                        <span class="text-3xl transition-transform duration-300">›</span>
+                    </button>
+                    <div class="accordion-content px-8 pb-8" id="jaipur-modified"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Original SKUs -->
+    <section class="py-16 bg-[#f8f1e9]">
+        <div class="max-w-7xl mx-auto px-8">
+            <h2 class="heading text-5xl font-bold text-center mb-4 text-[#8c5a2b]">Original SKUs</h2>
+            <p class="text-center text-gray-600 mb-12">Click manufacturer to expand</p>
+
+            <div class="space-y-6">
+                <div class="border border-gray-200 rounded-3xl overflow-hidden">
+                    <button onclick="toggleAccordion(this)" class="accordion-header w-full px-8 py-6 flex justify-between items-center bg-white hover:bg-gray-50 text-left">
+                        <h3 class="text-2xl font-semibold">Ahmer Rugs</h3>
+                        <span class="text-3xl transition-transform duration-300">›</span>
+                    </button>
+                    <div class="accordion-content px-8 pb-8" id="ahmer-original"></div>
+                </div>
+
+                <div class="border border-gray-200 rounded-3xl overflow-hidden">
+                    <button onclick="toggleAccordion(this)" class="accordion-header w-full px-8 py-6 flex justify-between items-center bg-white hover:bg-gray-50 text-left">
+                        <h3 class="text-2xl font-semibold">Jaipur Oriental Rugs</h3>
+                        <span class="text-3xl transition-transform duration-300">›</span>
+                    </button>
+                    <div class="accordion-content px-8 pb-8" id="jaipur-original"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="resultModal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50">
+        <div class="bg-white rounded-3xl max-w-2xl w-full mx-4 shadow-2xl">
+            <div class="p-10" id="modalContent"></div>
+            <div class="px-10 py-6 border-t flex justify-end">
+                <button onclick="closeModal()" class="px-12 py-4 bg-[#8c5a2b] text-white rounded-2xl font-medium">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const rugs = [
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"130107_4-6X10-10","SKU Original":"30107","Size":"4-6X10-10"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"130119_6-3X11-1","SKU Original":"30119","Size":"6-3X11-1"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"130224_8-5X12-4","SKU Original":"30224","Size":"8-5X12-4"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"130250_6-1X9-3","SKU Original":"30250","Size":"6-1X9-3"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"130463_8-10X12-0","SKU Original":"30463","Size":"8-10X12-0"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"130477_7-1X11-0","SKU Original":"30477","Size":"7-1X11-0"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"130569_5-11X9-7","SKU Original":"30569","Size":"5-11X9-7"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"130611_8-6X10-1","SKU Original":"30611","Size":"8-6X10-1"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"130649_7-9X10-6","SKU Original":"30649","Size":"7-9X10-6"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"130669_6-3X10-7","SKU Original":"30669","Size":"6-3X10-7"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"130741_7-8X12-6","SKU Original":"30741","Size":"7-8X12-6"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"130758_6-3X10-4","SKU Original":"30758","Size":"6-3X10-4"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"130995_6-1X9-3","SKU Original":"30995","Size":"6-1X9-3"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"131275_11-8X9-0","SKU Original":"31275","Size":"11-8X9-0"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"131323_12-6X8-9","SKU Original":"31323","Size":"12-6X8-9"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"131502_9-8X6-1","SKU Original":"31502","Size":"9-8X6-1"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"131513_12-2X8-10","SKU Original":"31513","Size":"12-2X8-10"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"131560_10-9X6-7","SKU Original":"31560","Size":"10-9X6-7"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"131598_9-11X6-3","SKU Original":"31598","Size":"9-11X6-3"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"131662_9-2X6-0","SKU Original":"31662","Size":"9-2X6-0"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"131696_10-8X6-6","SKU Original":"31696","Size":"10-8X6-6"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"131966_9-1X5-11","SKU Original":"31966","Size":"9-1X5-11"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"131998_9-10X7-10","SKU Original":"31998","Size":"9-10X7-10"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"132019_10-1X7-9","SKU Original":"32019","Size":"10-1X7-9"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"132023_10-4X8-0","SKU Original":"32023","Size":"10-4X8-0"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"132089_12-0X9-1","SKU Original":"32089","Size":"12-0X9-1"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"132100_11-3X8-0","SKU Original":"32100","Size":"11-3X8-0"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"132110_10-7X8-1","SKU Original":"32110","Size":"10-7X8-1"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"132114_10-4X8-0","SKU Original":"32114","Size":"10-4X8-0"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"132574_12-3X8-1","SKU Original":"32574","Size":"12-3X8-1"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"133262_12-6X9-1","SKU Original":"33262","Size":"12-6X9-1"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"133358_10-4X7-9","SKU Original":"33358","Size":"10-4X7-9"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"133429_12-7X9-4","SKU Original":"33429","Size":"12-7X9-4"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"133435_9-8X7-10","SKU Original":"33435","Size":"9-8X7-10"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"133439_9-5X7-5","SKU Original":"33439","Size":"9-5X7-5"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"133464_12-0X8-9","SKU Original":"33464","Size":"12-0X8-9"},
+            {"Manufacturer":"Ahmer Rugs","SKU Modified":"133636_10-9X8-1","SKU Original":"33636","Size":"10-9X8-1"},
+            // Jaipur data (all 89 items)
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-765 JOR-71B 9X12","SKU Original":"GV-765 JOR-71B","Size":"9X12"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-766 JOR-71 10X14","SKU Original":"GV-766 JOR-71","Size":"10X14"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1135 GV-597 JOR-28 9X12","SKU Original":"GV-1135 GV-597 JOR-28","Size":"9X12"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1141 GV-614 JOR-13 9X12","SKU Original":"GV-1141 GV-614 JOR-13","Size":"9X12"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faMH-370 JOR-28 9.0X12.8","SKU Original":"MH-370 JOR-28","Size":"9.0X12.8"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faMH-384 JOR-87D 8.0X9.10 244X298CMS","SKU Original":"MH-384 JOR-87D","Size":"8.0X9.10 244X298CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faMH-385 JOR-42 8.0X10.3 244X332CMS","SKU Original":"MH-385 JOR-42","Size":"8.0X10.3 244X332CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faMH-403 JOR-87A 8.11X12.0FT 271X366CMS","SKU Original":"MH-403 JOR-87A","Size":"8.11X12.0FT 271X366CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faMH-408 JOR-87D 9.2X11.11FT 279X365CMS","SKU Original":"MH-408 JOR-87D","Size":"9.2X11.11FT 279X365CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faXX-863 JOR-82A 8.11X12.1 273X367CMS","SKU Original":"XX-863 JOR-82A","Size":"8.11X12.1 273X367CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faYY-11 JI-240 9.1X12.0","SKU Original":"YY-11 JI-240","Size":"9.1X12.0"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faYY-52 JOR-94 8.10X12.2 270X370","SKU Original":"YY-52 JOR-94","Size":"8.10X12.2 270X370"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faYY-53 JOR-89A 9X12","SKU Original":"YY-53 JOR-89A","Size":"9X12"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faYY-139 JI-210 9.1X12.3 276X373","SKU Original":"YY-139 JI-210","Size":"9.1X12.3 276X373"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faYY-206 JOR-07 7.10X10.1FT","SKU Original":"YY-206 JOR-07","Size":"7.10X10.1FT"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faYY-359 JOR-31II 9.0X12.4","SKU Original":"YY-359 JOR-31II","Size":"9.0X12.4"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faYY-360 JOR-31 9.1X12.1","SKU Original":"YY-360 JOR-31","Size":"9.1X12.1"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faYY-390 JOR-89 9.11X11.11 257X365","SKU Original":"YY-390 JOR-89","Size":"9.11X11.11 257X365"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faAA-612 6X9","SKU Original":"AA-612","Size":"6X9"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faAK-20 DN- 9.0X12.1","SKU Original":"AK-20 DN","Size":"9.0X12.1"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faAK-21 DN- 3.11X12.1","SKU Original":"AK-21 DN","Size":"3.11X12.1"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faAK-22 DN- 2.6X11.11","SKU Original":"AK-22 DN","Size":"2.6X11.11"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faAK-23 DN- 2.6X11.11","SKU Original":"AK-23 DN","Size":"2.6X11.11"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faAK-41 8.11X11.11","SKU Original":"AK-41","Size":"8.11X11.11"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-170 U-30 8.9X11.9","SKU Original":"GV-170 U-30","Size":"8.9X11.9"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1021A SOLID 2.4X7.10FT 70X238CMS","SKU Original":"GV-1021A SOLID","Size":"2.4X7.10FT 70X238CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1021B SOLID 2.4X7.10FT 70X238CMS","SKU Original":"GV-1021B SOLID","Size":"2.4X7.10FT 70X238CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1285 AA-131 6X9","SKU Original":"GV-1285 AA-131","Size":"6X9"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1288 AB-139 SOLID 4.10X6.9","SKU Original":"GV-1288 AB-139 SOLID","Size":"4.10X6.9"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1289 AB-141 ASSORTED 4X6","SKU Original":"GV-1289 AB-141 ASSORTED","Size":"4X6"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1294 AD-69 SOLID 6.0X5.11","SKU Original":"GV-1294 AD-69 SOLID","Size":"6.0X5.11"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1304 R-192-1ST JI-121 2.5X10","SKU Original":"GV-1304 R-192-1ST JI-121","Size":"2.5X10"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1305 R-192-2ND JI-121 2.5X10","SKU Original":"GV-1305 R-192-2ND JI-121","Size":"2.5X10"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1306 R-192-3RD JI-121 2.5X10","SKU Original":"GV-1306 R-192-3RD JI-121","Size":"2.5X10"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1307 S-94-1ST JI-126 2.5X10","SKU Original":"GV-1307 S-94-1ST JI-126","Size":"2.5X10"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1309 S-94-2ND JI-126 2.5X10","SKU Original":"GV-1309 S-94-2ND JI-126","Size":"2.5X10"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1310 S-94-3RD JI-126 2.5X10","SKU Original":"GV-1310 S-94-3RD JI-126","Size":"2.5X10"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1323 K-433 SOLID 6.0X8.9","SKU Original":"GV-1323 K-433 SOLID","Size":"6.0X8.9"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1333 O-8 AL-11 9X12","SKU Original":"GV-1333 O-8 AL-11","Size":"9X12"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1349 S-147  C-04 8X10","SKU Original":"GV-1349 S-147  C-04","Size":"8X10"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1351 S-242 MIT-03 8X10","SKU Original":"GV-1351 S-242 MIT-03","Size":"8X10"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1403 Z-325 6X9 ORANGE","SKU Original":"GV-1403 Z-325","Size":"6X9 ORANGE"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1424 ZZ-85 EK-31 9X12","SKU Original":"GV-1424 ZZ-85 EK-31","Size":"9X12"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1454 Z-951 PLAIN 8X10","SKU Original":"GV-1454 Z-951 PLAIN","Size":"8X10"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1455 AD-46 SOLID 5.9X8.7","SKU Original":"GV-1455 AD-46 SOLID","Size":"5.9X8.7"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1456 Z-329 8X10FT 245X365","SKU Original":"GV-1456 Z-329","Size":"8X10FT 245X365"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faGV-1596 S-218 8X10 MIT-05","SKU Original":"GV-1596 S-218","Size":"8X10 MIT-05"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faR-15 S-40 8X10","SKU Original":"R-15 S-40","Size":"8X10"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faS-24 FG-62 5X7","SKU Original":"S-24 FG-62","Size":"5X7"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faS-143-1 C-05 2.5X10","SKU Original":"S-143-1 C-05","Size":"2.5X10"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faS-143-2 C-05 2.5X10","SKU Original":"S-143-2 C-05","Size":"2.5X10"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faS-143-3 C-05 2.5X10","SKU Original":"S-143-3 C-05","Size":"2.5X10"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faT-151 GV-12 9.0X12.0FT 275X365CMS","SKU Original":"T-151 GV-12","Size":"9.0X12.0FT 275X365CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faTRS-5362 R-110B 11.9X15.1FT 358X460CMS","SKU Original":"TRS-5362 R-110B","Size":"11.9X15.1FT 358X460CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faTRS-5431 JI-246 12.0X15.0","SKU Original":"TRS-5431 JI-246","Size":"12.0X15.0"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faU-165 JI-206II 9X12FT 275X365CMS","SKU Original":"U-165 JI-206II","Size":"9X12FT 275X365CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faX-27 8X8RD MIT-29","SKU Original":"X-27","Size":"8X8RD MIT-29"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faXX-548 R-110B 9X12","SKU Original":"XX-548 R-110B","Size":"9X12"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faXX-585 SOLID 10.0X10.0","SKU Original":"XX-585 SOLID","Size":"10.0X10.0"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faXX-810 R-108 9.0X12.3FT","SKU Original":"XX-810 R-108","Size":"9.0X12.3FT"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faXX-831 R-110A 11.11X15.1","SKU Original":"XX-831 R-110A","Size":"11.11X15.1"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faYY-02 R-108 11.11X15.3 364X464CMS","SKU Original":"YY-02 R-108","Size":"11.11X15.3 364X464CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faYY-45 R-110A 10X14.2","SKU Original":"YY-45 R-110A","Size":"10X14.2"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faYY-50 R-110A 10.0X14.3","SKU Original":"YY-50 R-110A","Size":"10.0X14.3"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faYY-54 JI-246 9.11X14.5FT","SKU Original":"YY-54 JI-246","Size":"9.11X14.5FT"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faYY-210 R-110B 9.8X13.10FT","SKU Original":"YY-210 R-110B","Size":"9.8X13.10FT"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faYY-231 MJ-13 9.7X14.0","SKU Original":"YY-231 MJ-13","Size":"9.7X14.0"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faYY-257 SF-17 8.10X11.11FT 270X363CMS","SKU Original":"YY-257 SF-17","Size":"8.10X11.11FT 270X363CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faYY-356 R-108 9.0X12.0FT 275X365CMS","SKU Original":"YY-356 R-108","Size":"9.0X12.0FT 275X365CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faYY-357 R-108 9.11X14.4FT 277X438CMS","SKU Original":"YY-357 R-108","Size":"9.11X14.4FT 277X438CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faYY-361 R-108 8.0X10.0FT 245X305CMS","SKU Original":"YY-361 R-108","Size":"8.0X10.0FT 245X305CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faYY-384 R-108 10.2X14FT 310X438CMS","SKU Original":"YY-384 R-108","Size":"10.2X14FT 310X438CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faYY-385 R-108 11.9X15.4FT 359X468 CMS","SKU Original":"YY-385 R-108","Size":"11.9X15.4FT 359X468 CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faYY-388 R-108 11.9X14.9FT 362X454CMS","SKU Original":"YY-388 R-108","Size":"11.9X14.9FT 362X454CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faYY-406 TRS-5276 8.11X11.11FT 271X364CMS","SKU Original":"YY-406 TRS-5276","Size":"8.11X11.11FT 271X364CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faYY-874 R-108A 7.11X10.2FT","SKU Original":"YY-874 R-108A","Size":"7.11X10.2FT"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faZ-160 S-9 9X12FT 275X365CMS","SKU Original":"Z-160 S-9","Size":"9X12FT 275X365CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faZ-325 6X9 ORANGE","SKU Original":"Z-325","Size":"6X9 ORANGE"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faZZ-03 JOR-100 8.9X11.9","SKU Original":"ZZ-03 JOR-100","Size":"8.9X11.9"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faZZ-04 R-108 12.2X15.10FT 370X485CMS","SKU Original":"ZZ-04 R-108","Size":"12.2X15.10FT 370X485CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faZZ-21 FN-01 8.11X11.10FT 271X360CMS","SKU Original":"ZZ-21 FN-01","Size":"8.11X11.10FT 271X360CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faZZ-24 R-110B 12.2X14.11FT 370X452CMS","SKU Original":"ZZ-24 R-110B","Size":"12.2X14.11FT 370X452CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faZZ-38 R-110B 12.8X17.4FT 384X528CMS","SKU Original":"ZZ-38 R-110B","Size":"12.8X17.4FT 384X528CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faZZ-41 MJ-19 A 8.11X11.11FT 271X363CMS","SKU Original":"ZZ-41 MJ-19 A","Size":"8.11X11.11FT 271X363CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faZZ-42 JI-145 III 8.11X12.2FT 273X370CMS","SKU Original":"ZZ-42 JI-145 III","Size":"8.11X12.2FT 273X370CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faZZ-73 Y-89 PLAIN 6X9","SKU Original":"ZZ-73 Y-89 PLAIN","Size":"6X9"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faZZ-91 R-108 11.9X15.7FT 358X475CMS","SKU Original":"ZZ-91 R-108","Size":"11.9X15.7FT 358X475CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faZZ-136 R-108 11.11X14.11FT 362X456CMS","SKU Original":"ZZ-136 R-108","Size":"11.11X14.11FT 362X456CMS"},
+            {"Manufacturer":"Jaipur Oriental Rugs","SKU Modified":"2faZZ-148 JOR-06 8.10X11.11FT 268X365CMS","SKU Original":"ZZ-148 JOR-06","Size":"8.10X11.11FT 268X365CMS"}
+        ];
+
+        function populateSections() {
+            const ahmerMod = document.getElementById('ahmer-modified');
+            const jaipurMod = document.getElementById('jaipur-modified');
+            const ahmerOrig = document.getElementById('ahmer-original');
+            const jaipurOrig = document.getElementById('jaipur-original');
+
+            rugs.forEach(rug => {
+                const modHTML = `<div class="rug-item p-4 border-b last:border-0"><div class="font-medium">${rug["SKU Modified"]}</div><div class="text-sm text-gray-600">${rug.Size}</div></div>`;
+                const origHTML = `<div class="rug-item p-4 border-b last:border-0"><div class="font-medium">${rug["SKU Original"]}</div><div class="text-sm text-gray-600">${rug.Size}</div></div>`;
+
+                if (rug.Manufacturer === "Ahmer Rugs") {
+                    ahmerMod.innerHTML += modHTML;
+                    ahmerOrig.innerHTML += origHTML;
+                } else {
+                    jaipurMod.innerHTML += modHTML;
+                    jaipurOrig.innerHTML += origHTML;
+                }
+            });
+        }
+
+        function toggleAccordion(btn) {
+            const content = btn.nextElementSibling;
+            content.classList.toggle('open');
+            const arrow = btn.querySelector('span');
+            arrow.style.transform = content.classList.contains('open') ? 'rotate(90deg)' : 'rotate(0deg)';
+        }
+
+        function searchSKU() {
+            const input = document.getElementById('skuInput').value.trim();
+            if (!input) return alert("Please enter a SKU");
+
+            const term = input.toUpperCase();
+            const results = rugs.filter(r => 
+                r["SKU Modified"].toUpperCase().includes(term) || 
+                r["SKU Original"].toUpperCase().includes(term)
+            );
+
+            const content = document.getElementById('modalContent');
+            if (results.length > 0) {
+                let html = '';
+                results.forEach(r => {
+                    html += `
+                        <div class="mb-6 pb-6 border-b last:border-0">
+                            <div class="text-[#8c5a2b] font-medium">${r.Manufacturer}</div>
+                            <h3 class="text-xl font-bold mt-2">${r["SKU Modified"]}</h3>
+                            <p class="text-gray-600">Original: ${r["SKU Original"]}</p>
+                            <p class="mt-1"><strong>Size:</strong> ${r.Size}</p>
+                        </div>`;
+                });
+                content.innerHTML = html;
+            } else {
+                content.innerHTML = `<p class="text-center text-red-600 text-2xl py-12">No SKU Found</p>`;
+            }
+            document.getElementById('resultModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+        }
+
+        window.onload = populateSections;
+
+        document.getElementById('skuInput').addEventListener('keypress', e => {
+            if (e.key === 'Enter') searchSKU();
+        });
+    </script>
+</body>
+</html>
